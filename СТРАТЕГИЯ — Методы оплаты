@@ -1,0 +1,54 @@
+#include <iostream>
+using namespace std;
+
+class PaymentStrategy {
+public:
+    virtual void pay() = 0;
+};
+
+class CardPayment
+    : public PaymentStrategy {
+
+public:
+
+    void pay() override {
+        cout << "Paid by card" << endl;
+    }
+};
+
+class KaspiPayment
+    : public PaymentStrategy {
+
+public:
+
+    void pay() override {
+        cout << "Paid by Kaspi" << endl;
+    }
+};
+
+class ShoppingCart {
+
+private:
+    PaymentStrategy* strategy;
+
+public:
+
+    ShoppingCart(PaymentStrategy* s) {
+        strategy = s;
+    }
+
+    void checkout() {
+        strategy->pay();
+    }
+};
+
+int main() {
+
+    ShoppingCart cart(
+        new KaspiPayment()
+    );
+
+    cart.checkout();
+
+    return 0;
+}
